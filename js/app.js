@@ -66,6 +66,20 @@ $('#loginForm').onsubmit = async e => {
   if (error) $('#loginError').textContent = 'Usuario o contraseña incorrectos';
 };
 $('#logout').onclick = () => sb.auth.signOut();
+$('#cambiarPass').onclick = () => {
+  const m = modal(`<h3>Cambiar contraseña</h3>
+    <form id="f"><label>Nueva contraseña<input type="password" name="p1" required minlength="8" autocomplete="new-password"></label>
+      <label style="margin-top:.6rem">Repetir contraseña<input type="password" name="p2" required minlength="8" autocomplete="new-password"></label>
+      <p class="muted small">Mínimo 8 caracteres.</p>
+      <div class="modal-actions"><button type="button" class="btn" data-close>Cancelar</button><button class="btn primary">Cambiar</button></div></form>`);
+  $('#f', m).onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    if (f.p1.value !== f.p2.value) { toast('Las contraseñas no coinciden', true); return; }
+    const { error } = await sb.auth.updateUser({ password: f.p1.value });
+    if (error) { toast(error.message, true); return; }
+    closeModal(); toast('Contraseña cambiada');
+  };
+};
 $('#menuBtn').onclick = () => $('.sidebar').classList.toggle('open');
 
 /* ---------------- router ---------------- */
