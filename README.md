@@ -15,5 +15,6 @@ Stack: Supabase (base de datos + login) y GitHub Pages (front en HTML/JS).
 En Supabase → SQL Editor, correr en orden:
 1. `sql/01_schema.sql`
 2. `sql/02_funciones.sql`
+3. `sql/03_permisos.sql`
 
 Después crear los usuarios en Authentication → Users → Add user.
