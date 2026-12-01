@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simich · Gestión</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login" class="login hidden">
+    <form id="loginForm" class="login-card">
+      <h1>Simich</h1>
+      <p class="muted">Ingresá con tu usuario</p>
+      <label>Email<input type="email" name="email" required autocomplete="username"></label>
+      <label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Ingresar</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">Simich</div>
+      <nav id="nav">
+        <a href="#/inicio" data-r="inicio">Inicio</a>
+        <a href="#/presupuestos" data-r="presupuestos">Presupuestos</a>
+        <a href="#/clientes" data-r="clientes">Clientes</a>
+        <a href="#/cobros" data-r="cobros">Cobros</a>
+        <a href="#/cheques" data-r="cheques">Cheques</a>
+        <div class="nav-sep"></div>
+        <a href="#/productos" data-r="productos">Productos y precios</a>
+        <a href="#/listas" data-r="listas">Listas de precios</a>
+        <a href="#/config" data-r="config">Datos de la empresa</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span id="userEmail" class="muted small"></span>
+        <button id="logout" class="btn link">Salir</button>
+      </div>
+    </aside>
+    <button id="menuBtn" class="menu-btn" aria-label="Menú">☰</button>
+    <main id="main"></main>
+  </section>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
